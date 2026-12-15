@@ -13,6 +13,7 @@
     "@fontsource/fredoka": "^5.2.7",
     "@fontsource/liu-jian-mao-cao": "^5.2.5",
     "@fontsource/ma-shan-zheng": "^5.2.5",
+    "@fontsource/zcool-qingke-huangyou": "^5.3.0",
     "vue": "^3.5.13"
   },
   "devDependencies": {

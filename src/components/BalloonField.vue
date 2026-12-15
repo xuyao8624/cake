@@ -27,7 +27,7 @@ const balloons = Array.from({ length: 16 }, (_, index) => {
       '--size': `${size}px`,
       '--color': palette[index % palette.length],
       '--sway': `${(index % 2 === 0 ? -1 : 1) * (18 + (index % 5) * 10)}px`,
-      animationDelay: `${5.59 + (index % 6) * 0.14}s`,
+      animationDelay: `${12.5 + (index % 6) * 0.12}s`,
       animationDuration: `${4.15 + (index % 3) * 0.28}s`,
       zIndex: size > 86 ? 3 : 1,
     },

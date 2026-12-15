@@ -247,13 +247,14 @@ onMounted(() => {
   const sky = skyRef.value
   const sctx = sky.getContext('2d')
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const shift = 3400
   const { particles, candleTips } = createCake()
   const bands = {
-    ring: [10040, 1200],
-    bottom: [10840, 1400],
-    middle: [11840, 1400],
-    top: [12840, 1200],
-    candle: [13200, 2400],
+    ring: [10040 + shift, 1200],
+    bottom: [10840 + shift, 1400],
+    middle: [11840 + shift, 1400],
+    top: [12840 + shift, 1200],
+    candle: [13200 + shift, 2400],
   }
   const bokeh = Array.from({ length: 32 }, () => ({
     x: Math.random(),
@@ -278,12 +279,12 @@ onMounted(() => {
   })
   const heart = makeHeart(140)
   const miniHeart = makeHeart(18)
-  const heartAt = 14600
+  const heartAt = 14600 + shift
   const satellites = [
-    { x: 0.2, y: 0.4, scale: 1.15, at: 15000 },
-    { x: 0.8, y: 0.38, scale: 0.95, at: 15400 },
-    { x: 0.32, y: 0.22, scale: 0.72, at: 15800 },
-    { x: 0.7, y: 0.2, scale: 0.8, at: 16200 },
+    { x: 0.2, y: 0.4, scale: 1.15, at: 15000 + shift },
+    { x: 0.8, y: 0.38, scale: 0.95, at: 15400 + shift },
+    { x: 0.32, y: 0.22, scale: 0.72, at: 15800 + shift },
+    { x: 0.7, y: 0.2, scale: 0.8, at: 16200 + shift },
   ]
   const floaters = Array.from({ length: 16 }, () => ({
     x: 0.16 + Math.random() * 0.68,
@@ -292,7 +293,7 @@ onMounted(() => {
     scale: 0.42 + Math.random() * 0.38,
   }))
   const bursts = []
-  const burstMarks = [11740, 13040, 14240, 15800, 17600]
+  const burstMarks = [11740, 13040, 14240, 15800, 17600].map((mark) => mark + shift)
   let width = 0
   let height = 0
   let skyWidth = 0
@@ -387,7 +388,7 @@ onMounted(() => {
 
   function drawSky(now) {
     if (!skyWidth || !skyHeight) return
-    const elapsed = reduced ? 19000 : now - started
+    const elapsed = reduced ? 19000 + shift : now - started
     sctx.clearRect(0, 0, skyWidth, skyHeight)
     sctx.fillStyle = 'rgba(3, 6, 18, 0.8)'
     sctx.fillRect(0, 0, skyWidth, skyHeight)
@@ -439,8 +440,8 @@ onMounted(() => {
       sctx.arc(orb.x * skyWidth, y, orb.r, 0, Math.PI * 2)
       sctx.fill()
     })
-    if (!reduced && elapsed > 9340 && elapsed < 10840) {
-      const progress = (elapsed - 9340) / 1500
+    if (!reduced && elapsed > 9340 + shift && elapsed < 10840 + shift) {
+      const progress = (elapsed - (9340 + shift)) / 1500
       const x = skyWidth * (0.74 - progress * 0.24)
       const y = skyHeight * (0.16 + progress * 0.3)
       sctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'
@@ -558,15 +559,15 @@ onMounted(() => {
   function draw(now) {
     if (!width || !height) return
     ctx.clearRect(0, 0, width, height)
-    const elapsed = reduced ? 19000 : now - started
+    const elapsed = reduced ? 19000 + shift : now - started
     const sx = width / VIEW_W
     const sy = height / VIEW_H
     ctx.globalCompositeOperation = 'lighter'
     if (!reduced) {
       ;[
-        { start: 10840, dur: 1400, y: 378, rx: 122, ry: 16 },
-        { start: 11840, dur: 1400, y: 258, rx: 88, ry: 13 },
-        { start: 12840, dur: 1200, y: 168, rx: 50, ry: 9 },
+        { start: 10840 + shift, dur: 1400, y: 378, rx: 122, ry: 16 },
+        { start: 11840 + shift, dur: 1400, y: 258, rx: 88, ry: 13 },
+        { start: 12840 + shift, dur: 1200, y: 168, rx: 50, ry: 9 },
       ].forEach((orbit) => {
         if (elapsed < orbit.start || elapsed > orbit.start + orbit.dur) return
         const progress = (elapsed - orbit.start) / orbit.dur
@@ -691,7 +692,7 @@ onUnmounted(() => stop())
 .finale {
   position: absolute;
   inset: 0;
-  animation: rise-in 1.15s ease 8.99s both;
+  animation: rise-in 1.15s ease 12.39s both;
 }
 
 .night {
@@ -785,7 +786,7 @@ onUnmounted(() => stop())
   font-size: clamp(26px, 2.4vw, 38px);
   line-height: 1.45;
   text-shadow: 0 0 12px rgba(0, 0, 0, 0.65);
-  animation: fade-up 0.9s ease 9.44s both;
+  animation: fade-up 0.9s ease 12.84s both;
 }
 
 .quote span {
@@ -822,7 +823,7 @@ onUnmounted(() => stop())
   letter-spacing: 0.14em;
   color: #f0d48a;
   text-shadow: 0 0 14px rgba(240, 200, 110, 0.55);
-  animation: fade-up 0.8s ease 10.64s both;
+  animation: fade-up 0.8s ease 14.04s both;
 }
 
 .wish {
@@ -836,7 +837,7 @@ onUnmounted(() => stop())
   font-size: clamp(42px, 4.6vw, 72px);
   line-height: 1.15;
   text-shadow: 0 0 16px rgba(255, 255, 255, 0.28);
-  animation: fade-up 0.9s ease 9.79s both;
+  animation: fade-up 0.9s ease 13.19s both;
 }
 
 .wish small {

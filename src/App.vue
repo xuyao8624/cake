@@ -22,6 +22,7 @@
       <CandleDigit digit="3" color="#7ecfff" glow="rgba(90, 190, 255, 0.7)" delay="2.44s" />
       <CandleDigit digit="2" color="#8cf3a8" glow="rgba(110, 235, 150, 0.65)" delay="3.66s" />
       <CandleDigit digit="1" color="#ffb15a" glow="rgba(255, 160, 70, 0.7)" delay="4.88s" />
+      <GreetingSign />
       <BalloonField />
       <BirthdayFinale />
     </div>
@@ -35,8 +36,9 @@ import NightSky from './components/NightSky.vue'
 import CandleDigit from './components/CandleDigit.vue'
 import BalloonField from './components/BalloonField.vue'
 import BirthdayFinale from './components/BirthdayFinale.vue'
+import GreetingSign from './components/GreetingSign.vue'
 
-const LOOP_MS = 21440
+const LOOP_MS = 24840
 const loop = ref(0)
 let timer = 0
 
@@ -70,7 +72,7 @@ onUnmounted(() => {
 .scene {
   position: absolute;
   inset: 0;
-  animation: scene-life 21.44s linear both;
+  animation: scene-life 24.84s linear both;
 }
 
 .stars {
