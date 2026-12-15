@@ -16,8 +16,8 @@ function makeStreak() {
     progress: Math.random(),
     len: 16 + Math.random() * 86,
     width: 0.7 + Math.random() * 2.4,
-    hue: Math.random() < 0.22 ? 350 + Math.random() * 18 : 22 + Math.random() * 30,
-    alpha: 0.28 + Math.random() * 0.62,
+    hue: Math.random() < 0.62 ? 32 + Math.random() * 16 : Math.random() < 0.7 ? 12 + Math.random() * 16 : 348 + Math.random() * 16,
+    alpha: 0.2 + Math.random() * 0.42,
   }
 }
 
@@ -27,12 +27,12 @@ function makeSpark() {
     y: Math.random(),
     r: 0.4 + Math.random() * 1.8,
     phase: Math.random() * Math.PI * 2,
-    hue: Math.random() > 0.8 ? 350 + Math.random() * 16 : 32 + Math.random() * 28,
+    hue: Math.random() < 0.55 ? 34 + Math.random() * 14 : Math.random() < 0.75 ? 14 + Math.random() * 14 : 350 + Math.random() * 12,
   }
 }
 
 function makeBit() {
-  const palette = ['#ff8fb8', '#ffe27a', '#7ee7f2', '#ffffff', '#ffb15e', '#d7d4ff']
+  const palette = ['#ffd0c4', '#ffe4ae', '#fff6ea', '#ffb8c9', '#ffc98a', '#f6d5e2']
   return {
     x: Math.random(),
     y: Math.random(),
@@ -53,11 +53,11 @@ onMounted(() => {
   const sparks = Array.from({ length: 90 }, makeSpark)
   const bits = Array.from({ length: 36 }, makeBit)
   const orbs = [
-    { x: 0.18, y: 0.42, r: 70, color: 'rgba(255, 168, 64, 0.24)' },
-    { x: 0.78, y: 0.3, r: 90, color: 'rgba(255, 120, 48, 0.18)' },
-    { x: 0.62, y: 0.62, r: 54, color: 'rgba(255, 214, 120, 0.16)' },
-    { x: 0.3, y: 0.72, r: 40, color: 'rgba(255, 96, 120, 0.12)' },
-    { x: 0.86, y: 0.7, r: 48, color: 'rgba(255, 186, 90, 0.14)' },
+    { x: 0.18, y: 0.42, r: 70, color: 'rgba(255, 196, 150, 0.2)' },
+    { x: 0.78, y: 0.3, r: 90, color: 'rgba(255, 170, 150, 0.16)' },
+    { x: 0.62, y: 0.62, r: 54, color: 'rgba(255, 220, 176, 0.15)' },
+    { x: 0.3, y: 0.72, r: 40, color: 'rgba(255, 176, 186, 0.13)' },
+    { x: 0.86, y: 0.7, r: 48, color: 'rgba(255, 206, 164, 0.14)' },
   ]
 
   let width = 0
@@ -80,8 +80,8 @@ onMounted(() => {
 
   function drawBackground(cx, cy) {
     const glow = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(width, height) * 0.72)
-    glow.addColorStop(0, '#3a1c0c')
-    glow.addColorStop(0.28, '#140c09')
+    glow.addColorStop(0, '#4a2618')
+    glow.addColorStop(0.28, '#1c110e')
     glow.addColorStop(1, '#03040a')
     ctx.fillStyle = glow
     ctx.fillRect(0, 0, width, height)
@@ -124,14 +124,14 @@ onMounted(() => {
       const tail = Math.max(0, streakR - streak.len)
       const x2 = cx + Math.cos(streak.angle) * tail
       const y2 = cy + Math.sin(streak.angle) * tail * 0.92
-      ctx.strokeStyle = `hsla(${streak.hue}, 100%, 72%, ${alpha})`
+      ctx.strokeStyle = `hsla(${streak.hue}, 72%, 76%, ${alpha})`
       ctx.lineWidth = streak.width
       ctx.lineCap = 'round'
       ctx.beginPath()
       ctx.moveTo(x2, y2)
       ctx.lineTo(x, y)
       ctx.stroke()
-      ctx.fillStyle = `hsla(${streak.hue}, 100%, 88%, ${alpha})`
+      ctx.fillStyle = `hsla(${streak.hue}, 62%, 90%, ${alpha})`
       ctx.beginPath()
       ctx.arc(x, y, streak.width * 1.15, 0, Math.PI * 2)
       ctx.fill()
@@ -139,7 +139,7 @@ onMounted(() => {
 
     sparks.forEach((spark) => {
       const twinkle = 0.35 + Math.sin(time / 280 + spark.phase) * 0.65
-      ctx.fillStyle = `hsla(${spark.hue}, 90%, 82%, ${0.25 + twinkle * 0.7})`
+      ctx.fillStyle = `hsla(${spark.hue}, 68%, 84%, ${0.18 + twinkle * 0.5})`
       ctx.beginPath()
       ctx.arc(spark.x * width, spark.y * height, spark.r, 0, Math.PI * 2)
       ctx.fill()

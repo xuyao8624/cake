@@ -72,9 +72,9 @@ onMounted(() => {
     const descent = metrics.actualBoundingBoxDescent || fontSize * 0.18
     const half = metrics.width / 2
     const gradient = octx.createLinearGradient(cx - half, cy - ascent, cx + half, cy + descent)
-    gradient.addColorStop(0, '#ffe27a')
-    gradient.addColorStop(0.48, '#ff8fb8')
-    gradient.addColorStop(1, '#d7a6ff')
+    gradient.addColorStop(0, '#e0940c')
+    gradient.addColorStop(0.48, '#dc3a78')
+    gradient.addColorStop(1, '#9a3fd0')
     octx.lineWidth = Math.max(3, fontSize * 0.026)
     octx.fillStyle = gradient
     octx.fillText(TEXT, cx, cy)
@@ -121,7 +121,7 @@ onMounted(() => {
           r: pixels[index],
           g: pixels[index + 1],
           b: pixels[index + 2],
-          size: 0.62 + Math.random() * 0.28,
+          size: 0.98 + Math.random() * 0.28,
           phase: Math.random() * Math.PI * 2,
           delay: Math.random() * 0.42,
           vx: (awayX / length) * (0.55 + Math.random() * 0.85),
@@ -176,8 +176,7 @@ onMounted(() => {
       const local = gather >= 1 ? 1 : Math.max(0, Math.min(1, (gather - dot.delay) / (1 - dot.delay)))
       if (local <= 0 && scatter === 0) return
       const ease = 1 - (1 - local) ** 3
-      const twinkle = scatter > 0 ? 1 : 0.9 + Math.sin(now / 180 + dot.phase) * 0.1
-      const alpha = (local < 1 ? 0.7 + ease * 0.3 : twinkle) * fade
+      const alpha = (local < 1 ? 0.85 + ease * 0.15 : 1) * fade
       const x = dot.sx + (dot.x - dot.sx) * ease + dot.vx * scatterEase * spread
       const y = dot.sy + (dot.y - dot.sy) * ease + dot.vy * scatterEase * spread
       ctx.globalAlpha = alpha
