@@ -1,0 +1,22 @@
+{
+  "name": "cake",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.2.6",
+    "@fontsource/fredoka": "^5.2.7",
+    "@fontsource/liu-jian-mao-cao": "^5.2.5",
+    "@fontsource/ma-shan-zheng": "^5.2.5",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.6"
+  }
+}

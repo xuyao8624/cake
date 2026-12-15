@@ -1,0 +1,16 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  background: #03040a;
+}
+
+body {
+  overflow: hidden;
+  color: #f7f4ee;
+}
