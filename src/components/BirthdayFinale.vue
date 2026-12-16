@@ -690,6 +690,7 @@ onUnmounted(() => stop())
 
 <style scoped>
 .finale {
+  --cake: clamp(150px, min(24.5vw, 44vh), 400px);
   position: absolute;
   inset: 0;
   z-index: 3;
@@ -781,7 +782,7 @@ onUnmounted(() => stop())
   position: absolute;
   left: 34%;
   top: 54%;
-  width: min(380px, 36vw);
+  width: var(--cake);
   transform: translate(-50%, -42%);
 }
 
@@ -803,7 +804,7 @@ onUnmounted(() => stop())
   margin: -18px 0 0;
   text-align: center;
   font-family: Caveat, "Segoe Script", cursive;
-  font-size: clamp(36px, 3.4vw, 54px);
+  font-size: calc(var(--cake) * 0.14);
   letter-spacing: 0.14em;
   color: #f0d48a;
   text-shadow: 0 0 14px rgba(240, 200, 110, 0.55);
@@ -812,15 +813,15 @@ onUnmounted(() => stop())
 
 .wish {
   position: absolute;
-  left: calc(34% + 230px);
-  top: 32%;
+  left: calc(34% + var(--cake) / 2 + 1.2vw);
+  top: 50%;
   width: max-content;
-  max-width: 42vw;
+  max-width: 52vw;
   margin: 0;
   text-align: left;
   font-family: "Ma Shan Zheng", "KaiTi", "楷体", cursive;
-  font-size: clamp(24px, 2vw, 32px);
-  line-height: 1.5;
+  font-size: clamp(34px, 3.1vw, 48px);
+  line-height: 1.55;
   text-shadow: 0 0 16px rgba(255, 255, 255, 0.28);
   animation: fade-up 0.9s ease 13.19s both;
 }
@@ -858,6 +859,10 @@ onUnmounted(() => stop())
 }
 
 @media (max-width: 860px) {
+  .finale {
+    --cake: clamp(140px, min(68vw, 40vh), 280px);
+  }
+
   .title {
     top: 4.5%;
     font-size: 44px;
@@ -885,8 +890,7 @@ onUnmounted(() => stop())
 
   .cake-wrap {
     left: 50%;
-    top: 48%;
-    width: min(280px, 70vw);
+    top: 46%;
     transform: translate(-50%, -46%);
   }
 }

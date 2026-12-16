@@ -130,31 +130,44 @@ onMounted(() => {
       }
     }
     dots = next
-    textCenter = { x: cx, y: cy - ascent - fontSize * 0.16 }
+    textCenter = { x: cx, y: cy - ascent - fontSize * 0.05 }
   }
 
   function paintFlame(alpha, time) {
     if (alpha <= 0.02) return
+    const sway = Math.sin(time / 170) * 0.07
+    const breath = 0.96 + Math.sin(time / 230) * 0.045
     ctx.save()
     ctx.translate(textCenter.x, textCenter.y)
-    ctx.rotate(Math.sin(time / 90) * 0.1)
-    ctx.scale(1, 0.9 + Math.sin(time / 70) * 0.1)
+    ctx.rotate(sway)
+    ctx.scale(breath, 1)
     ctx.globalAlpha = alpha
-    const glow = ctx.createRadialGradient(0, 8, 2, 0, 6, 34)
-    glow.addColorStop(0, 'rgba(255, 236, 190, 0.95)')
-    glow.addColorStop(0.4, 'rgba(255, 150, 40, 0.7)')
-    glow.addColorStop(1, 'rgba(255, 60, 0, 0)')
+
+    const glow = ctx.createRadialGradient(0, -14, 2, 0, -12, 22)
+    glow.addColorStop(0, 'rgba(255, 214, 130, 0.42)')
+    glow.addColorStop(1, 'rgba(255, 90, 20, 0)')
     ctx.fillStyle = glow
     ctx.beginPath()
-    ctx.ellipse(0, 6, 15, 28, 0, 0, Math.PI * 2)
+    ctx.arc(0, -14, 20, 0, Math.PI * 2)
     ctx.fill()
-    const core = ctx.createRadialGradient(0, 12, 1, 0, 10, 12)
-    core.addColorStop(0, '#fffef8')
-    core.addColorStop(0.45, '#ffe27a')
-    core.addColorStop(1, 'rgba(255, 140, 20, 0)')
-    ctx.fillStyle = core
+
+    const body = ctx.createLinearGradient(0, 4, 0, -30)
+    body.addColorStop(0, '#ff5a12')
+    body.addColorStop(0.42, '#ffb03a')
+    body.addColorStop(0.74, '#fff1b8')
+    body.addColorStop(1, '#fffef6')
+    ctx.fillStyle = body
     ctx.beginPath()
-    ctx.ellipse(0, 10, 6, 12, 0, 0, Math.PI * 2)
+    ctx.moveTo(0, 5)
+    ctx.bezierCurveTo(9, 1, 7.5, -12, 0, -28)
+    ctx.bezierCurveTo(-7.5, -12, -9, 1, 0, 5)
+    ctx.fill()
+
+    ctx.fillStyle = 'rgba(255, 252, 236, 0.95)'
+    ctx.beginPath()
+    ctx.moveTo(0, 1)
+    ctx.bezierCurveTo(3.4, -1, 2.8, -9, 0, -15)
+    ctx.bezierCurveTo(-2.8, -9, -3.4, -1, 0, 1)
     ctx.fill()
     ctx.restore()
   }

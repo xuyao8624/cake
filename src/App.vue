@@ -24,6 +24,22 @@
       <BirthdayFinale />
     </div>
     <div class="vignette" aria-hidden="true"></div>
+    <button
+      class="music"
+      :class="{ off: !playing }"
+      type="button"
+      :aria-pressed="playing"
+      :aria-label="playing ? '关闭背景音乐' : '开启背景音乐'"
+      @pointerdown.stop
+      @click="toggleMusic"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18V6.6l10-2.2V16" />
+        <circle cx="6.5" cy="18" r="2.4" />
+        <circle cx="16.5" cy="16" r="2.4" />
+      </svg>
+      {{ playing ? '音乐开' : '开音乐' }}
+    </button>
   </main>
 </template>
 
@@ -34,10 +50,34 @@ import CandleDigit from './components/CandleDigit.vue'
 import BalloonField from './components/BalloonField.vue'
 import BirthdayFinale from './components/BirthdayFinale.vue'
 import GreetingSign from './components/GreetingSign.vue'
+import { createBgm } from './bgm.js'
 
 const LOOP_MS = 24840
 const loop = ref(0)
+const playing = ref(false)
 let timer = 0
+let unlocked = false
+const bgm = createBgm()
+
+async function turnOnMusic() {
+  playing.value = await bgm.start()
+}
+
+function toggleMusic() {
+  unlocked = true
+  if (playing.value) {
+    bgm.stop()
+    playing.value = false
+    return
+  }
+  turnOnMusic()
+}
+
+function onFirstGesture() {
+  if (unlocked || playing.value) return
+  unlocked = true
+  turnOnMusic()
+}
 
 const sparks = [
   { id: 1, style: { left: '16%', top: '22%', width: '54px', '--spark': '#ffe7bc', '--delay': '0s' } },
@@ -52,10 +92,13 @@ onMounted(() => {
   timer = window.setInterval(() => {
     loop.value += 1
   }, LOOP_MS)
+  window.addEventListener('pointerdown', onFirstGesture)
 })
 
 onUnmounted(() => {
   window.clearInterval(timer)
+  window.removeEventListener('pointerdown', onFirstGesture)
+  bgm.dispose()
 })
 </script>
 
@@ -101,6 +144,39 @@ onUnmounted(() => {
   inset: 0;
   pointer-events: none;
   box-shadow: inset 0 0 160px 30px rgba(0, 0, 0, 0.45);
+}
+
+.music {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 236, 210, 0.38);
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.46);
+  color: #fff4e4;
+  font: 13px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.music svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.music.off {
+  opacity: 0.78;
 }
 
 @keyframes scene-life {
