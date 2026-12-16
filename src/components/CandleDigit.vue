@@ -31,6 +31,7 @@ const patternId = `bulbs-${props.digit}`
   position: absolute;
   left: 50%;
   top: 54%;
+  z-index: 6;
   width: min(300px, 42vw);
   filter: drop-shadow(0 0 22px var(--glow));
   animation: candle-life 1.28s ease both;

@@ -1,19 +1,16 @@
 <template>
   <main class="stage">
     <NightSky />
-    <div class="stars" aria-hidden="true">
+    <div class="sparks" aria-hidden="true">
       <svg
-        v-for="star in stars"
-        :key="star.id"
-        class="star"
+        v-for="spark in sparks"
+        :key="spark.id"
+        class="spark"
         viewBox="0 0 100 100"
-        :style="star.style"
+        :style="spark.style"
       >
-        <polygon points="50,3 62,34 96,36 70,58 78,92 50,74 22,92 30,58 4,36 38,34" />
-        <path
-          v-if="star.heart"
-          d="M50 70c-12-10-22-18-22-30a12 12 0 0 1 22-6 12 12 0 0 1 22 6c0 12-10 20-22 30z"
-        />
+        <path d="M50 6c1 24 8 32 44 44-36 1-43 8-44 44-1-36-8-43-44-44 36-1 43-8 44-44z" />
+        <path class="glint" d="M50 22c.4 16 5 22 28 28-23 .4-27.6 5-28 28-.4-23-5-27.6-28-28 23-.4 27.6-5 28-28z" />
       </svg>
     </div>
     <div :key="loop" class="scene">
@@ -42,12 +39,13 @@ const LOOP_MS = 24840
 const loop = ref(0)
 let timer = 0
 
-const stars = [
-  { id: 1, heart: true, style: { left: '18%', top: '24%', width: '78px', animationDelay: '0s' } },
-  { id: 2, heart: true, style: { left: '88%', top: '11%', width: '46px', animationDelay: '-1.4s' } },
-  { id: 3, heart: false, style: { left: '91%', top: '76%', width: '28px', animationDelay: '-2.2s' } },
-  { id: 4, heart: true, style: { left: '12%', top: '64%', width: '30px', animationDelay: '-0.6s' } },
-  { id: 5, heart: false, style: { left: '68%', top: '72%', width: '24px', animationDelay: '-3s' } },
+const sparks = [
+  { id: 1, style: { left: '16%', top: '22%', width: '54px', '--spark': '#ffe7bc', '--delay': '0s' } },
+  { id: 2, style: { left: '86%', top: '12%', width: '36px', '--spark': '#ffd0c6', '--delay': '-1.4s' } },
+  { id: 3, style: { left: '90%', top: '74%', width: '22px', '--spark': '#fff4e4', '--delay': '-2.2s' } },
+  { id: 4, style: { left: '10%', top: '66%', width: '26px', '--spark': '#f3c98a', '--delay': '-0.8s' } },
+  { id: 5, style: { left: '70%', top: '76%', width: '18px', '--spark': '#ffe0ea', '--delay': '-2.8s' } },
+  { id: 6, style: { left: '78%', top: '28%', width: '16px', '--spark': '#fff6ea', '--delay': '-1.8s' } },
 ]
 
 onMounted(() => {
@@ -75,25 +73,27 @@ onUnmounted(() => {
   animation: scene-life 24.84s linear both;
 }
 
-.stars {
+.sparks {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.star {
+.spark {
   position: absolute;
   overflow: visible;
-  animation: drift 7s ease-in-out infinite;
-  filter: drop-shadow(0 0 8px rgba(255, 60, 60, 0.45));
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--spark) 70%, transparent));
+  animation: twinkle 6.4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
 }
 
-.star polygon {
-  fill: #e4232b;
+.spark path {
+  fill: var(--spark, #ffe7bc);
 }
 
-.star path {
-  fill: #ffb0c0;
+.spark .glint {
+  fill: #fffaf3;
+  opacity: 0.85;
 }
 
 .vignette {
@@ -108,13 +108,13 @@ onUnmounted(() => {
   100% { opacity: 0; }
 }
 
-@keyframes drift {
-  0%, 100% { transform: translateY(0) rotate(-6deg); }
-  50% { transform: translateY(-10px) rotate(7deg); }
+@keyframes twinkle {
+  0%, 100% { transform: translateY(0) rotate(-8deg) scale(0.86); opacity: 0.62; }
+  50% { transform: translateY(-8px) rotate(10deg) scale(1); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scene,
-  .star { animation: none; }
+  .spark { animation: none; }
 }
 </style>

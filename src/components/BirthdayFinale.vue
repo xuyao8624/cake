@@ -10,11 +10,6 @@
       <i class="spark s3"></i>
     </h1>
 
-    <p class="quote">
-      <span>“美好的事物</span>
-      <span>一定会在新的一年如约而至”</span>
-    </p>
-
     <div class="cake-wrap">
       <div ref="stageRef" class="cake-stage">
         <canvas ref="canvasRef" class="cake-particles"></canvas>
@@ -23,8 +18,11 @@
     </div>
 
     <p class="wish">
-      奔向新的世界！
-      <small>HAPPY BIRTHDAY</small>
+      <span class="poem">
+        <span class="mark">˗ˋˏ🎂ˎˊ˗ +1歲〜*</span>
+        <span class="line">“吃好 睡好，小事不恼，</span>
+        <span class="line indent">欢愉且胜意，万事皆可期”</span>
+      </span>
     </p>
   </section>
 </template>
@@ -497,8 +495,10 @@ onMounted(() => {
     if (elapsed > heartAt) {
       const fade = Math.min(1, (elapsed - heartAt) / 800)
       const grow = 0.55 + Math.min(1, (elapsed - heartAt) / 1000) * 0.45
-      const hx = skyWidth * 0.5
-      const hy = skyHeight * 0.27
+      const stageBox = stageRef.value.getBoundingClientRect()
+      const skyBox = sky.getBoundingClientRect()
+      const hx = stageBox.left + stageBox.width / 2 - skyBox.left
+      const hy = stageBox.top + stageBox.height * 0.05 - skyBox.top
       const wash = sctx.createRadialGradient(hx, hy, 6, hx, hy, 120)
       wash.addColorStop(0, `rgba(255, 154, 198, ${0.38 * fade})`)
       wash.addColorStop(1, 'rgba(255, 154, 198, 0)')
@@ -692,6 +692,7 @@ onUnmounted(() => stop())
 .finale {
   position: absolute;
   inset: 0;
+  z-index: 3;
   animation: rise-in 1.15s ease 12.39s both;
 }
 
@@ -705,7 +706,6 @@ onUnmounted(() => stop())
 }
 
 .title,
-.quote,
 .wish,
 .cake-wrap {
   z-index: 1;
@@ -713,12 +713,12 @@ onUnmounted(() => stop())
 
 .title {
   position: absolute;
-  top: 7%;
+  top: 1.5%;
   left: 50%;
   margin: 0;
   transform: translateX(-50%) rotate(-2deg);
   font-family: Caveat, "Segoe Script", cursive;
-  font-size: clamp(52px, 6.4vw, 92px);
+  font-size: clamp(52px, 5.8vw, 84px);
   font-weight: 700;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -777,29 +777,12 @@ onUnmounted(() => stop())
 .s2 { right: 16%; bottom: -4px; transform: scale(0.7); }
 .s3 { left: 46%; top: -16px; transform: scale(0.55); opacity: 0.8; }
 
-.quote {
-  position: absolute;
-  left: 5%;
-  top: 34%;
-  margin: 0;
-  font-family: "Ma Shan Zheng", "KaiTi", "楷体", cursive;
-  font-size: clamp(26px, 2.4vw, 38px);
-  line-height: 1.45;
-  text-shadow: 0 0 12px rgba(0, 0, 0, 0.65);
-  animation: fade-up 0.9s ease 12.84s both;
-}
-
-.quote span {
-  display: block;
-  white-space: nowrap;
-}
-
 .cake-wrap {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(340px, 32vw);
-  transform: translate(-50%, -48%);
+  left: 34%;
+  top: 54%;
+  width: min(380px, 36vw);
+  transform: translate(-50%, -42%);
 }
 
 .cake-stage {
@@ -817,7 +800,8 @@ onUnmounted(() => stop())
 }
 
 .gold {
-  margin: -18px 0 0 8%;
+  margin: -18px 0 0;
+  text-align: center;
   font-family: Caveat, "Segoe Script", cursive;
   font-size: clamp(36px, 3.4vw, 54px);
   letter-spacing: 0.14em;
@@ -828,26 +812,39 @@ onUnmounted(() => stop())
 
 .wish {
   position: absolute;
-  right: 5%;
-  top: 44%;
-  width: min(420px, 32vw);
+  left: calc(34% + 230px);
+  top: 32%;
+  width: max-content;
+  max-width: 42vw;
   margin: 0;
-  text-align: right;
+  text-align: left;
   font-family: "Ma Shan Zheng", "KaiTi", "楷体", cursive;
-  font-size: clamp(42px, 4.6vw, 72px);
-  line-height: 1.15;
+  font-size: clamp(24px, 2vw, 32px);
+  line-height: 1.5;
   text-shadow: 0 0 16px rgba(255, 255, 255, 0.28);
   animation: fade-up 0.9s ease 13.19s both;
 }
 
-.wish small {
+.wish .poem {
+  display: inline-block;
+  text-align: left;
+}
+
+.wish .mark,
+.wish .line {
   display: block;
-  margin-top: 8px;
-  font-family: "Segoe UI", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.42em;
-  font-weight: 600;
-  opacity: 0.88;
+  white-space: nowrap;
+}
+
+.wish .mark {
+  margin-bottom: 4px;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.92em;
+  letter-spacing: 0;
+}
+
+.wish .indent {
+  padding-left: 2.8em;
 }
 
 @keyframes rise-in {
@@ -866,38 +863,36 @@ onUnmounted(() => stop())
     font-size: 44px;
   }
 
-  .quote {
-    left: 0;
-    right: 0;
-    top: 16%;
-    font-size: 22px;
+  .wish {
+    left: 6%;
+    right: 6%;
+    top: auto;
+    bottom: 4%;
+    width: auto;
+    max-width: none;
+    font-size: 18px;
     text-align: center;
   }
 
-  .wish {
-    left: 0;
-    right: 0;
-    top: auto;
-    bottom: 7%;
-    width: auto;
-    font-size: 36px;
-    text-align: center;
+  .wish .mark,
+  .wish .line {
+    white-space: normal;
+  }
+
+  .wish .indent {
+    padding-left: 1.6em;
   }
 
   .cake-wrap {
-    width: min(230px, 62vw);
-    top: 52%;
-  }
-
-  .gold {
-    text-align: center;
-    margin-left: 0;
+    left: 50%;
+    top: 48%;
+    width: min(280px, 70vw);
+    transform: translate(-50%, -46%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .finale,
-  .quote,
   .wish,
   .gold {
     animation: none;
