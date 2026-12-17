@@ -457,7 +457,7 @@ onMounted(() => {
           born: elapsed,
           x: skyWidth * (0.26 + index * 0.24),
           y: skyHeight * (0.18 + (index % 2) * 0.08),
-          hue: [40, 326, 198][index % 3],
+          color: ['#fff6ea', '#ffd2a8', '#f6d0dc'][index % 3],
           dots: Array.from({ length: 40 }, () => ({
             angle: Math.random() * Math.PI * 2,
             speed: 0.45 + Math.random() * 1.25,
@@ -470,8 +470,9 @@ onMounted(() => {
       const age = reduced ? 0.35 : (elapsed - burst.born) / 1500
       if (age < 0 || age > 1) return
       burst.dots.forEach((dot) => {
-        const distance = dot.speed * age * 78
-        sctx.fillStyle = `hsla(${burst.hue}, 100%, 74%, ${(1 - age) * 0.9})`
+        const distance = dot.speed * age * 36
+        sctx.fillStyle = burst.color
+        sctx.globalAlpha = (1 - age) * 0.75
         sctx.beginPath()
         sctx.arc(
           burst.x + Math.cos(dot.angle) * distance,
@@ -483,6 +484,7 @@ onMounted(() => {
         sctx.fill()
       })
     })
+    sctx.globalAlpha = 1
     if (elapsed > heartAt) {
       const fade = Math.min(1, (elapsed - heartAt) / 800)
       const grow = 0.55 + Math.min(1, (elapsed - heartAt) / 1000) * 0.45

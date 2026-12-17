@@ -73,7 +73,7 @@ onMounted(() => {
     octx.fillText(TEXT, cx, cy)
 
     const pixels = octx.getImageData(0, 0, off.width, off.height).data
-    const step = Math.max(2, Math.round(1.55 * dpr))
+    const step = Math.max(4, Math.round(4.2 * dpr))
     const next = []
     const originX = cx
     const originY = cy
@@ -97,7 +97,7 @@ onMounted(() => {
           r: pixels[index],
           g: pixels[index + 1],
           b: pixels[index + 2],
-          size: 0.98 + Math.random() * 0.28,
+          size: 1.55 + Math.random() * 0.7,
           phase: Math.random() * Math.PI * 2,
           delay: Math.random() * 0.42,
           vx: (awayX / length) * (0.55 + Math.random() * 0.85),
@@ -165,8 +165,10 @@ onMounted(() => {
       const local = gather >= 1 ? 1 : Math.max(0, Math.min(1, (gather - dot.delay) / (1 - dot.delay)))
       if (local <= 0 && scatter === 0) return
       const ease = 1 - (1 - local) ** 3
-      const alpha = (local < 1 ? 0.85 + ease * 0.15 : 1) * fade
-      const x = dot.sx + (dot.x - dot.sx) * ease + dot.vx * scatterEase * spread
+      const alpha = (local < 1 ? 0.85 + ease * 0.15 : 0.82 + Math.sin(now / 260 + dot.phase) * 0.18) * fade
+      const held = gather >= 1 && scatter === 0
+      const wobble = held ? Math.sin(now / 320 + dot.phase) * 0.7 : 0
+      const x = dot.sx + (dot.x - dot.sx) * ease + dot.vx * scatterEase * spread + wobble
       const y = dot.sy + (dot.y - dot.sy) * ease + dot.vy * scatterEase * spread
       ctx.globalAlpha = alpha
       ctx.fillStyle = `rgb(${dot.r}, ${dot.g}, ${dot.b})`

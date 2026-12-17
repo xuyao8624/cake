@@ -8,40 +8,17 @@ import { onMounted, onUnmounted, ref } from 'vue'
 const canvasRef = ref(null)
 let stop = () => {}
 
-function makeStreak() {
-  return {
-    angle: Math.random() * Math.PI * 2,
-    speed: 1.4 + Math.random() * 5.2,
-    maxR: 1,
-    progress: Math.random(),
-    len: 16 + Math.random() * 86,
-    width: 0.7 + Math.random() * 2.4,
-    hue: Math.random() < 0.62 ? 32 + Math.random() * 16 : Math.random() < 0.7 ? 12 + Math.random() * 16 : 348 + Math.random() * 16,
-    alpha: 0.2 + Math.random() * 0.42,
-  }
-}
+const WARM = ['#fff6ea', '#ffd2a8', '#f6d0dc']
 
-function makeSpark() {
+function makeMote() {
   return {
     x: Math.random(),
     y: Math.random(),
-    r: 0.4 + Math.random() * 1.8,
+    r: 1.1 + Math.random() * 2.2,
+    vx: (Math.random() - 0.5) * 0.06,
+    vy: -0.025 - Math.random() * 0.06,
     phase: Math.random() * Math.PI * 2,
-    hue: Math.random() < 0.55 ? 34 + Math.random() * 14 : Math.random() < 0.75 ? 14 + Math.random() * 14 : 350 + Math.random() * 12,
-  }
-}
-
-function makeBit() {
-  const palette = ['#ffd0c4', '#ffe4ae', '#fff6ea', '#ffb8c9', '#ffc98a', '#f6d5e2']
-  return {
-    x: Math.random(),
-    y: Math.random(),
-    s: 1.5 + Math.random() * 3.2,
-    vx: (Math.random() - 0.5) * 0.25,
-    vy: 0.15 + Math.random() * 0.45,
-    rot: Math.random() * Math.PI,
-    vr: (Math.random() - 0.5) * 0.04,
-    color: palette[Math.floor(Math.random() * palette.length)],
+    color: WARM[Math.floor(Math.random() * WARM.length)],
   }
 }
 
@@ -49,15 +26,29 @@ onMounted(() => {
   const canvas = canvasRef.value
   const ctx = canvas.getContext('2d')
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const streaks = Array.from({ length: 210 }, () => makeStreak())
-  const sparks = Array.from({ length: 90 }, makeSpark)
-  const bits = Array.from({ length: 36 }, makeBit)
+  function makePop(wait) {
+    return {
+      x: 0.08 + Math.random() * 0.84,
+      y: 0.08 + Math.random() * 0.48,
+      born: performance.now() + wait,
+      life: 820 + Math.random() * 380,
+      color: Math.random() < 0.55 ? '#8fd0ff' : '#ffffff',
+      dots: Array.from({ length: 18 }, () => ({
+        angle: Math.random() * Math.PI * 2,
+        dist: 14 + Math.random() * 22,
+        size: 1.15 + Math.random() * 1.15,
+      })),
+    }
+  }
+
+  const motes = Array.from({ length: 140 }, makeMote)
+  const pops = Array.from({ length: 4 }, () => makePop(400 + Math.random() * 2200))
   const orbs = [
-    { x: 0.18, y: 0.42, r: 70, color: 'rgba(255, 196, 150, 0.2)' },
-    { x: 0.78, y: 0.3, r: 90, color: 'rgba(255, 170, 150, 0.16)' },
-    { x: 0.62, y: 0.62, r: 54, color: 'rgba(255, 220, 176, 0.15)' },
-    { x: 0.3, y: 0.72, r: 40, color: 'rgba(255, 176, 186, 0.13)' },
-    { x: 0.86, y: 0.7, r: 48, color: 'rgba(255, 206, 164, 0.14)' },
+    { x: 0.18, y: 0.42, r: 70, color: 'rgba(255, 236, 214, 0.16)' },
+    { x: 0.78, y: 0.3, r: 90, color: 'rgba(255, 210, 168, 0.13)' },
+    { x: 0.62, y: 0.62, r: 54, color: 'rgba(255, 220, 196, 0.12)' },
+    { x: 0.3, y: 0.72, r: 40, color: 'rgba(246, 208, 220, 0.12)' },
+    { x: 0.86, y: 0.7, r: 48, color: 'rgba(255, 214, 176, 0.12)' },
   ]
 
   let width = 0
@@ -72,10 +63,6 @@ onMounted(() => {
     canvas.style.width = `${width}px`
     canvas.style.height = `${height}px`
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    const reach = Math.hypot(width, height) * 0.62
-    streaks.forEach((streak) => {
-      streak.maxR = 70 + Math.random() * reach
-    })
   }
 
   function drawBackground(cx, cy) {
@@ -105,64 +92,55 @@ onMounted(() => {
       ctx.fill()
     })
 
-    streaks.forEach((streak) => {
+    motes.forEach((mote) => {
       if (!reduced) {
-        streak.progress += (streak.speed / streak.maxR) * frames
-        if (streak.progress > 1) {
-          streak.angle = Math.random() * Math.PI * 2
-          streak.progress = 0
-          streak.speed = 1.4 + Math.random() * 5.2
+        mote.y += (mote.vy / 80) * frames
+        mote.x += (mote.vx / 80) * frames
+        if (mote.y < -0.04) {
+          mote.y = 1.04
+          mote.x = Math.random()
         }
+        if (mote.x < -0.04) mote.x = 1.04
+        if (mote.x > 1.04) mote.x = -0.04
       }
-      const progress = streak.progress
-      const streakR = progress * streak.maxR
-      const fade = Math.sin(Math.min(progress, 1) * Math.PI)
-      const alpha = streak.alpha * fade
-      if (alpha < 0.02) return
-      const x = cx + Math.cos(streak.angle) * streakR
-      const y = cy + Math.sin(streak.angle) * streakR * 0.92
-      const tail = Math.max(0, streakR - streak.len)
-      const x2 = cx + Math.cos(streak.angle) * tail
-      const y2 = cy + Math.sin(streak.angle) * tail * 0.92
-      ctx.strokeStyle = `hsla(${streak.hue}, 72%, 76%, ${alpha})`
-      ctx.lineWidth = streak.width
-      ctx.lineCap = 'round'
+      const twinkle = 0.45 + Math.sin(time / 700 + mote.phase) * 0.35
+      ctx.globalAlpha = twinkle
+      ctx.fillStyle = mote.color
       ctx.beginPath()
-      ctx.moveTo(x2, y2)
-      ctx.lineTo(x, y)
-      ctx.stroke()
-      ctx.fillStyle = `hsla(${streak.hue}, 62%, 90%, ${alpha})`
-      ctx.beginPath()
-      ctx.arc(x, y, streak.width * 1.15, 0, Math.PI * 2)
+      ctx.arc(mote.x * width, mote.y * height, mote.r, 0, Math.PI * 2)
       ctx.fill()
     })
 
-    sparks.forEach((spark) => {
-      const twinkle = 0.35 + Math.sin(time / 280 + spark.phase) * 0.65
-      ctx.fillStyle = `hsla(${spark.hue}, 68%, 84%, ${0.18 + twinkle * 0.5})`
-      ctx.beginPath()
-      ctx.arc(spark.x * width, spark.y * height, spark.r, 0, Math.PI * 2)
-      ctx.fill()
-    })
-
-    bits.forEach((bit) => {
-      if (!reduced) {
-        bit.y += (bit.vy / 400) * frames
-        bit.x += (bit.vx / 400) * frames
-        bit.rot += bit.vr * frames
-        if (bit.y > 1.05) {
-          bit.y = -0.04
-          bit.x = Math.random()
+    if (!reduced) {
+      pops.forEach((pop, index) => {
+        const age = (time - pop.born) / pop.life
+        if (age < 0) return
+        if (age > 1) {
+          pops[index] = makePop(900 + Math.random() * 2600)
+          return
         }
-      }
-      ctx.save()
-      ctx.translate(bit.x * width, bit.y * height)
-      ctx.rotate(bit.rot)
-      ctx.fillStyle = bit.color
-      ctx.globalAlpha = 0.8
-      ctx.fillRect(-bit.s / 2, -bit.s / 2, bit.s, bit.s * 0.72)
-      ctx.restore()
-    })
+        const spread = 1 - (1 - Math.min(1, age / 0.72)) ** 2
+        const fade = age < 0.12 ? age / 0.12 : 1 - (age - 0.12) / 0.88
+        ctx.fillStyle = pop.color
+        pop.dots.forEach((dot) => {
+          const distance = dot.dist * spread
+          ctx.globalAlpha = fade
+          ctx.beginPath()
+          ctx.arc(
+            pop.x * width + Math.cos(dot.angle) * distance,
+            pop.y * height + Math.sin(dot.angle) * distance + age * 10,
+            dot.size,
+            0,
+            Math.PI * 2,
+          )
+          ctx.fill()
+        })
+        ctx.globalAlpha = fade * 0.85
+        ctx.beginPath()
+        ctx.arc(pop.x * width, pop.y * height, 2.2 * (1 - age), 0, Math.PI * 2)
+        ctx.fill()
+      })
+    }
     ctx.globalAlpha = 1
   }
 

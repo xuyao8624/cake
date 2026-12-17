@@ -12,6 +12,7 @@ const props = defineProps({
   delay: { type: String, default: '0s' },
 })
 
+const WHITE = [255, 255, 255]
 const BLUE = [126, 207, 255]
 const LIFE = 1280
 const GATHER = 280
@@ -19,11 +20,6 @@ const SCATTER_AT = 760
 
 const canvasRef = ref(null)
 let stop = () => {}
-
-function hexToRgb(hex) {
-  const value = parseInt(hex.slice(1), 16)
-  return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
-}
 
 function mix(from, to, amount) {
   return Math.round(from + (to - from) * amount)
@@ -36,7 +32,6 @@ onMounted(() => {
   if (reduced) return
 
   const wait = (parseFloat(props.delay) || 0) * 1000
-  const ink = hexToRgb(props.color)
   let alive = true
   let frame = 0
   let width = 0
@@ -145,7 +140,7 @@ onMounted(() => {
       const x = dot.sx + (dot.x - dot.sx) * ease + dx * scatterEase * 1.65
       const y = dot.sy + (dot.y - dot.sy) * ease + dy * scatterEase * 1.15
       ctx.globalAlpha = (local < 1 ? 0.75 + ease * 0.25 : 1) * fade
-      ctx.fillStyle = `rgb(${mix(ink[0], BLUE[0], blueMix)}, ${mix(ink[1], BLUE[1], blueMix)}, ${mix(ink[2], BLUE[2], blueMix)})`
+      ctx.fillStyle = `rgb(${mix(WHITE[0], BLUE[0], blueMix)}, ${mix(WHITE[1], BLUE[1], blueMix)}, ${mix(WHITE[2], BLUE[2], blueMix)})`
       ctx.beginPath()
       ctx.arc(x, y, dot.size * (1 + scatterEase * 1.35), 0, Math.PI * 2)
       ctx.fill()

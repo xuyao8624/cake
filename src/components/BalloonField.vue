@@ -16,59 +16,27 @@
 </template>
 
 <script setup>
-const palette = ['#f7a8c8', '#f4f1f8', '#ffb15e', '#7fd8ea', '#f7b7d4', '#fff7fb', '#ffc27a', '#8fe4ef']
-const laterColors = ['#7ecfff', '#f7a0c4', '#69b7f5', '#ff8eb8', '#9fd6ff', '#f48bb8']
-const specs = [
-  { left: 2, size: 58, delay: -2.2, sway: -18, dur: 13, y: '8%', tilt: '-7deg' },
-  { left: 11, size: 36, delay: 0.4, sway: 14, dur: 12, y: '62%', tilt: '6deg' },
-  { left: 7, size: 72, delay: -0.6, sway: -12, dur: 14, y: '78%', tilt: '-4deg' },
-  { left: 18, size: 44, delay: -3.1, sway: 16, dur: 13.5, y: '28%', tilt: '8deg' },
-  { left: 24, size: 30, delay: 1.2, sway: -10, dur: 11.5, y: '90%', tilt: '-8deg' },
-  { left: 15, size: 64, delay: -1.4, sway: 8, dur: 15, y: '46%', tilt: '4deg' },
-  { left: 28, size: 48, delay: 0.2, sway: -16, dur: 12.4, y: '14%', tilt: '3deg' },
-  { left: 34, size: 34, delay: -2.8, sway: 12, dur: 13.2, y: '70%', tilt: '-5deg' },
-  { left: 40, size: 26, delay: 1.8, sway: -8, dur: 11, y: '36%', tilt: '7deg' },
-  { left: 46, size: 42, delay: -0.9, sway: 10, dur: 14.2, y: '84%', tilt: '-3deg' },
-  { left: 53, size: 28, delay: -3.6, sway: -14, dur: 12.8, y: '18%', tilt: '5deg' },
-  { left: 60, size: 38, delay: 0.8, sway: 9, dur: 13.6, y: '56%', tilt: '-6deg' },
-  { left: 66, size: 32, delay: -1.8, sway: -11, dur: 12.2, y: '92%', tilt: '4deg' },
-  { left: 72, size: 56, delay: 2.1, sway: 15, dur: 14.5, y: '24%', tilt: '-7deg' },
-  { left: 78, size: 40, delay: -2.5, sway: -18, dur: 13.1, y: '66%', tilt: '6deg' },
-  { left: 84, size: 68, delay: 0.6, sway: 12, dur: 15.2, y: '42%', tilt: '-4deg' },
-  { left: 90, size: 34, delay: -4, sway: -8, dur: 12.6, y: '10%', tilt: '8deg' },
-  { left: 96, size: 50, delay: 1.5, sway: 16, dur: 13.8, y: '74%', tilt: '-5deg' },
-  { left: 4, size: 46, delay: 2.6, sway: -20, dur: 12.9, y: '52%', tilt: '5deg' },
-  { left: 21, size: 54, delay: -4.4, sway: 11, dur: 14.8, y: '96%', tilt: '-6deg' },
-  { left: 32, size: 24, delay: 3.2, sway: -9, dur: 11.8, y: '6%', tilt: '9deg' },
-  { left: 48, size: 36, delay: -1.1, sway: 13, dur: 13.4, y: '60%', tilt: '-2deg' },
-  { left: 57, size: 46, delay: 2.9, sway: -15, dur: 14.1, y: '32%', tilt: '6deg' },
-  { left: 63, size: 62, delay: -3.3, sway: 7, dur: 15.4, y: '82%', tilt: '-8deg' },
-  { left: 74, size: 28, delay: 0.1, sway: -13, dur: 12.1, y: '4%', tilt: '4deg' },
-  { left: 81, size: 52, delay: -2, sway: 18, dur: 13.9, y: '48%', tilt: '-5deg' },
-  { left: 88, size: 38, delay: 3.6, sway: -10, dur: 12.7, y: '22%', tilt: '7deg' },
-  { left: 93, size: 74, delay: -0.4, sway: 14, dur: 15.6, y: '68%', tilt: '-3deg' },
-  { left: 9, size: 28, delay: -3.8, sway: 9, dur: 11.6, y: '40%', tilt: '5deg' },
-  { left: 26, size: 40, delay: 1.1, sway: -17, dur: 13.3, y: '86%', tilt: '-7deg' },
-  { left: 69, size: 44, delay: -2.7, sway: 11, dur: 14.4, y: '12%', tilt: '3deg' },
-  { left: 37, size: 58, delay: 2.4, sway: -6, dur: 15, y: '100%', tilt: '6deg' },
-]
+const palette = ['#ffd7c2', '#ffe7c4', '#fff3e6', '#f6c6d2', '#ffc8aa', '#ffe1e8', '#f4d2b4', '#ffd3c0']
+const sizes = [30, 40, 52, 34, 66, 28, 46, 72, 36, 58, 26, 48]
 
-const balloons = specs.map((spec, index) => ({
-  id: index,
-  style: {
-    left: `${spec.left}%`,
-    zIndex: spec.size > 60 ? 2 : 1,
-    animationDelay: `${spec.delay.toFixed(2)}s`,
-    animationDuration: `${spec.dur}s`,
-    '--size': `${spec.size}px`,
-    '--color': spec.delay >= 0
-      ? laterColors[index % laterColors.length]
-      : palette[index % palette.length],
-    '--sway': `${spec.sway}px`,
-    '--y': spec.y,
-    '--tilt': spec.tilt,
-  },
-}))
+const lefts = [2, 15, 31, 49, 68, 84, 96, 8, 22, 39, 57, 74, 90, 5, 18, 34, 52, 70, 86, 11, 26, 43, 61, 78, 94, 1, 20, 37, 55, 72, 88, 7, 24, 41, 59, 76, 93, 13, 29, 46, 64, 81, 4, 17, 35, 53, 71, 87]
+
+const balloons = Array.from({ length: lefts.length }, (_, index) => {
+  const dur = 20 + (index % 7) * 1.4
+  return {
+    id: index,
+    style: {
+      left: `${lefts[index]}%`,
+      zIndex: sizes[index % sizes.length] > 60 ? 2 : 1,
+      animationDelay: `${(-(((index * 17) % lefts.length) / lefts.length) * dur).toFixed(2)}s`,
+      animationDuration: `${dur.toFixed(2)}s`,
+      '--size': `${sizes[index % sizes.length]}px`,
+      '--color': palette[index % palette.length],
+      '--sway': `${(index % 2 === 0 ? -1 : 1) * (16 + (index % 5) * 7)}px`,
+      '--tilt': `${(index % 2 === 0 ? -1 : 1) * (3 + (index % 6))}deg`,
+    },
+  }
+})
 </script>
 
 <style scoped>
@@ -81,22 +49,23 @@ const balloons = specs.map((spec, index) => ({
 
 .balloon {
   position: absolute;
-  top: var(--y);
+  top: 112%;
   width: var(--size);
   animation-name: rise;
+  animation-duration: 20s;
   animation-timing-function: linear;
-  animation-fill-mode: both;
+  animation-iteration-count: infinite;
 }
 
 .body {
   height: calc(var(--size) * 1.16);
   border-radius: 50% 50% 48% 48% / 42% 42% 58% 58%;
   background:
-    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95) 0 7%, transparent 16%),
-    radial-gradient(circle at 50% 42%, var(--color), rgba(0, 0, 0, 0.18) 78%);
+    radial-gradient(circle at 32% 24%, rgba(255, 252, 248, 0.95) 0 7%, rgba(255, 252, 248, 0) 16%),
+    radial-gradient(circle at 48% 42%, var(--color) 0 64%, color-mix(in srgb, var(--color) 72%, #a56a52) 100%);
   box-shadow:
-    inset -10px -14px 18px rgba(70, 40, 60, 0.16),
-    0 10px 24px rgba(0, 0, 0, 0.18);
+    inset -10px -14px 16px rgba(120, 64, 48, 0.16),
+    0 10px 20px rgba(0, 0, 0, 0.16);
 }
 
 .knot {
@@ -127,8 +96,9 @@ const balloons = specs.map((spec, index) => ({
 }
 
 @keyframes rise {
-  0% { transform: translate3d(0, 6vh, 0) rotate(var(--tilt, -6deg)); opacity: 0; }
+  0% { transform: translate3d(0, 36vh, 0) rotate(var(--tilt, -6deg)); opacity: 0; }
   8% { opacity: 1; }
-  100% { transform: translate3d(var(--sway), -62vh, 0) rotate(calc(var(--tilt, -6deg) * -1)); opacity: 0.92; }
+  88% { opacity: 1; }
+  100% { transform: translate3d(var(--sway), -196vh, 0) rotate(calc(var(--tilt, -6deg) * -1)); opacity: 0; }
 }
 </style>

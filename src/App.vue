@@ -37,8 +37,8 @@
         <path d="M9 18V6.6l10-2.2V16" />
         <circle cx="6.5" cy="18" r="2.4" />
         <circle cx="16.5" cy="16" r="2.4" />
+        <path v-if="!playing" d="M4 4.5l16 16" />
       </svg>
-      {{ playing ? '音乐开' : '开音乐' }}
     </button>
   </main>
 </template>
@@ -151,23 +151,32 @@ onUnmounted(() => {
   top: max(16px, env(safe-area-inset-top));
   right: max(16px, env(safe-area-inset-right));
   z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 236, 210, 0.38);
-  border-radius: 999px;
-  background: rgba(8, 10, 18, 0.46);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: #fff4e4;
-  font: 13px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
-  letter-spacing: 0.08em;
   cursor: pointer;
-  backdrop-filter: blur(8px);
+  outline: 0;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music:focus,
+.music:focus-visible,
+.music:active {
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .music svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
