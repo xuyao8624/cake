@@ -39,11 +39,10 @@ const canvasRef = ref(null)
 const skyRef = ref(null)
 let stop = () => {}
 
+const CAKE_HUE = 205
+
 function galaxyHue() {
-  const roll = Math.random()
-  if (roll < 0.58) return 204 + Math.random() * 26
-  if (roll < 0.88) return 276 + Math.random() * 28
-  return 36 + Math.random() * 14
+  return CAKE_HUE
 }
 
 function add(list, x, y, z, extra = {}) {
@@ -99,7 +98,7 @@ function frostingLip(list, cx, cy, rx, ry, waves, band, orderBase = 0) {
       cx + Math.cos(angle) * rx * rad,
       cy + Math.sin(angle) * ry + wave * 3.2 + (Math.random() - 0.5) * 3,
       Math.sin(angle),
-      { spark: true, size: 0.3 + Math.random() * 0.4, hue: 40 + Math.random() * 14, band, order: Math.min(1, orderBase + Math.random() * 0.16) },
+      { spark: true, size: 0.3 + Math.random() * 0.4, hue: CAKE_HUE, band, order: Math.min(1, orderBase + Math.random() * 0.16) },
     )
   }
 }
@@ -142,7 +141,7 @@ function rose(list, x, y, scale, band, orderStart = 0.25) {
       1,
       {
         spark: true,
-        hue: 312 + Math.random() * 28,
+        hue: CAKE_HUE,
         size: 0.28 + Math.random() * 0.38,
         band,
         order: Math.min(1, orderStart + t * 0.22),
@@ -161,7 +160,7 @@ function baseRing(list) {
       Math.sin(angle),
       {
         spark: true,
-        hue: 40 + Math.random() * 12,
+        hue: CAKE_HUE,
         size: 0.28 + Math.random() * 0.34,
         band: 'ring',
         order: (i / 280) * 0.72,
@@ -172,22 +171,22 @@ function baseRing(list) {
 
 function candle(list, tips, x, foot, turn, height, lean) {
   const top = foot - height
-  for (let i = 0; i < 88; i += 1) {
+  for (let i = 0; i < 240; i += 1) {
     const y = top + Math.random() * (foot - top)
     const along = (y - top) / (foot - top)
-    add(list, x + (Math.random() - 0.5) * 3.1, y, 2, {
+    add(list, x + (Math.random() - 0.5) * 11, y, 2, {
       wax: true,
       hue: 42,
-      size: 0.32 + Math.random() * 0.22,
+      size: 0.55 + Math.random() * 0.42,
       band: 'candle',
       order: turn + (1 - along) * 0.08,
     })
   }
-  for (let i = 0; i < 16; i += 1) {
+  for (let i = 0; i < 42; i += 1) {
     const rise = Math.random()
-    add(list, x + (Math.random() - 0.5) * (6 * (1 - rise)), top - rise * 12, 2.2, {
+    add(list, x + (Math.random() - 0.5) * (18 * (1 - rise)), top - rise * 30, 2.2, {
       flame: true,
-      size: 0.62 + Math.random() * 0.36,
+      size: 1.15 + Math.random() * 0.75,
       band: 'candle',
       order: turn + 0.1,
     })
@@ -222,18 +221,7 @@ function createCake() {
     [CX + 70, 372, 14, 'bottom', 0.55],
     [CX + 46, 268, 12, 'middle', 0.5],
   ].forEach(([x, y, scale, band, order]) => rose(list, x, y, scale, band, order))
-  rose(list, CX, 120, 16, 'candle', 0)
-  ;[
-    { x: -44, y: 116, h: 70, lean: -1 },
-    { x: -30, y: 124, h: 84, lean: -0.65 },
-    { x: -16, y: 130, h: 76, lean: -0.3 },
-    { x: 0, y: 98, h: 56, lean: 0.05 },
-    { x: 18, y: 130, h: 96, lean: 0.32 },
-    { x: 32, y: 123, h: 80, lean: 0.68 },
-    { x: 46, y: 116, h: 72, lean: 1 },
-  ].forEach((item, index) => {
-    candle(list, tips, CX + item.x, item.y, index / 7, item.h, item.lean)
-  })
+  candle(list, tips, CX, 126, 0, 112, 0)
   list.sort((a, b) => a.z - b.z)
   return { particles: list, candleTips: tips }
 }
@@ -498,23 +486,23 @@ onMounted(() => {
       const stageBox = stageRef.value.getBoundingClientRect()
       const skyBox = sky.getBoundingClientRect()
       const hx = stageBox.left + stageBox.width / 2 - skyBox.left
-      const hy = stageBox.top + stageBox.height * 0.05 - skyBox.top
-      const wash = sctx.createRadialGradient(hx, hy, 6, hx, hy, 120)
-      wash.addColorStop(0, `rgba(255, 154, 198, ${0.38 * fade})`)
+      const hy = stageBox.top - stageBox.height * 0.2 - skyBox.top
+      const wash = sctx.createRadialGradient(hx, hy, 4, hx, hy, 42)
+      wash.addColorStop(0, `rgba(255, 154, 198, ${0.32 * fade})`)
       wash.addColorStop(1, 'rgba(255, 154, 198, 0)')
       sctx.fillStyle = wash
       sctx.beginPath()
-      sctx.arc(hx, hy, 120, 0, Math.PI * 2)
+      sctx.arc(hx, hy, 42, 0, Math.PI * 2)
       sctx.fill()
       heart.forEach((point) => {
         const twinkle = 0.55 + Math.sin(now / 160 + point.phase) * 0.45
         sctx.fillStyle = `rgba(255, 182, 214, ${fade * twinkle})`
         sctx.beginPath()
-        sctx.arc(hx + point.x * 3.5 * grow, hy + point.y * 3.5 * grow, 1.7, 0, Math.PI * 2)
+        sctx.arc(hx + point.x * 2 * grow, hy + point.y * 2 * grow, 1.15, 0, Math.PI * 2)
         sctx.fill()
         sctx.fillStyle = `rgba(255, 244, 250, ${fade * twinkle * 0.85})`
         sctx.beginPath()
-        sctx.arc(hx + point.x * 3.5 * grow, hy + point.y * 3.5 * grow, 0.7, 0, Math.PI * 2)
+        sctx.arc(hx + point.x * 2 * grow, hy + point.y * 2 * grow, 0.5, 0, Math.PI * 2)
         sctx.fill()
       })
       satellites.forEach((item) => {
@@ -622,7 +610,7 @@ onMounted(() => {
         const glow = 0.28 + Math.sin(now / 140 + tip.phase) * 0.1
         ctx.fillStyle = `rgba(255, 186, 90, ${glow})`
         ctx.beginPath()
-        ctx.arc(tip.x * sx, tip.y * sy, 5.2, 0, Math.PI * 2)
+        ctx.arc(tip.x * sx, tip.y * sy, 16, 0, Math.PI * 2)
         ctx.fill()
         if (age < 0.16) {
           const burst = 1 - age / 0.16
@@ -643,7 +631,7 @@ onMounted(() => {
         for (let i = 0; i < 8; i += 1) {
           const speed = 680 + (i % 4) * 160
           const life = (now / speed + tip.phase + i * 0.13) % 1
-          const rise = life * (46 + (i % 3) * 18)
+          const rise = life * (28 + (i % 3) * 8)
           const fan = Math.sin(life * Math.PI) * tip.lean * (10 + i * 2.2) * life
           const x = tip.x + fan + Math.sin(tip.phase + i) * 1.4
           const y = tip.y - rise
@@ -806,8 +794,8 @@ onUnmounted(() => stop())
   font-family: Caveat, "Segoe Script", cursive;
   font-size: calc(var(--cake) * 0.14);
   letter-spacing: 0.14em;
-  color: #f0d48a;
-  text-shadow: 0 0 14px rgba(240, 200, 110, 0.55);
+  color: #7ecfff;
+  text-shadow: 0 0 14px rgba(110, 200, 255, 0.6);
   animation: fade-up 0.8s ease 14.04s both;
 }
 

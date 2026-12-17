@@ -17,6 +17,7 @@
 
 <script setup>
 const palette = ['#f7a8c8', '#f4f1f8', '#ffb15e', '#7fd8ea', '#f7b7d4', '#fff7fb', '#ffc27a', '#8fe4ef']
+const laterColors = ['#7ecfff', '#f7a0c4', '#69b7f5', '#ff8eb8', '#9fd6ff', '#f48bb8']
 const specs = [
   { left: 2, size: 58, delay: -2.2, sway: -18, dur: 13, y: '8%', tilt: '-7deg' },
   { left: 11, size: 36, delay: 0.4, sway: 14, dur: 12, y: '62%', tilt: '6deg' },
@@ -60,7 +61,9 @@ const balloons = specs.map((spec, index) => ({
     animationDelay: `${spec.delay.toFixed(2)}s`,
     animationDuration: `${spec.dur}s`,
     '--size': `${spec.size}px`,
-    '--color': palette[index % palette.length],
+    '--color': spec.delay >= 0
+      ? laterColors[index % laterColors.length]
+      : palette[index % palette.length],
     '--sway': `${spec.sway}px`,
     '--y': spec.y,
     '--tilt': spec.tilt,

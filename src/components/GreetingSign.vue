@@ -5,7 +5,7 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 
-const TEXT = '颜一生日快乐'
+const TEXT = '颜一，生日快乐'
 const START = 6200
 const ASSEMBLE = 1200
 const HOLD = 3000
@@ -69,32 +69,8 @@ onMounted(() => {
     const cy = height * 0.46
     const metrics = octx.measureText(TEXT)
     const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.82
-    const descent = metrics.actualBoundingBoxDescent || fontSize * 0.18
-    const half = metrics.width / 2
-    const gradient = octx.createLinearGradient(cx - half, cy - ascent, cx + half, cy + descent)
-    gradient.addColorStop(0, '#e0940c')
-    gradient.addColorStop(0.48, '#dc3a78')
-    gradient.addColorStop(1, '#9a3fd0')
-    octx.lineWidth = Math.max(3, fontSize * 0.026)
-    octx.fillStyle = gradient
+    octx.fillStyle = '#7ecfff'
     octx.fillText(TEXT, cx, cy)
-
-    octx.save()
-    octx.globalCompositeOperation = 'source-atop'
-    octx.fillStyle = '#fff'
-    const gap = Math.max(6, fontSize * 0.042)
-    const dotR = gap * 0.1
-    for (let y = cy - ascent; y <= cy + descent; y += gap) {
-      for (let x = cx - half; x <= cx + half; x += gap) {
-        octx.beginPath()
-        octx.arc(x, y, dotR, 0, Math.PI * 2)
-        octx.fill()
-      }
-    }
-    octx.restore()
-
-    octx.strokeStyle = '#fff'
-    octx.strokeText(TEXT, cx, cy)
 
     const pixels = octx.getImageData(0, 0, off.width, off.height).data
     const step = Math.max(2, Math.round(1.55 * dpr))
