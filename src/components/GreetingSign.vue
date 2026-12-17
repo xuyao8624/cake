@@ -69,7 +69,7 @@ onMounted(() => {
     const cy = height * 0.46
     const metrics = octx.measureText(TEXT)
     const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.82
-    octx.fillStyle = '#7ecfff'
+    octx.fillStyle = '#1e86e0'
     octx.fillText(TEXT, cx, cy)
 
     const pixels = octx.getImageData(0, 0, off.width, off.height).data
@@ -94,9 +94,6 @@ onMounted(() => {
           y: py,
           sx: px + Math.cos(angle) * dist,
           sy: py + Math.sin(angle) * dist * 0.75,
-          r: pixels[index],
-          g: pixels[index + 1],
-          b: pixels[index + 2],
           size: 1.55 + Math.random() * 0.7,
           phase: Math.random() * Math.PI * 2,
           delay: Math.random() * 0.42,
@@ -165,13 +162,12 @@ onMounted(() => {
       const local = gather >= 1 ? 1 : Math.max(0, Math.min(1, (gather - dot.delay) / (1 - dot.delay)))
       if (local <= 0 && scatter === 0) return
       const ease = 1 - (1 - local) ** 3
-      const alpha = (local < 1 ? 0.85 + ease * 0.15 : 0.82 + Math.sin(now / 260 + dot.phase) * 0.18) * fade
       const held = gather >= 1 && scatter === 0
       const wobble = held ? Math.sin(now / 320 + dot.phase) * 0.7 : 0
       const x = dot.sx + (dot.x - dot.sx) * ease + dot.vx * scatterEase * spread + wobble
       const y = dot.sy + (dot.y - dot.sy) * ease + dot.vy * scatterEase * spread
-      ctx.globalAlpha = alpha
-      ctx.fillStyle = `rgb(${dot.r}, ${dot.g}, ${dot.b})`
+      ctx.globalAlpha = scatter > 0 ? fade : 1
+      ctx.fillStyle = '#1e86e0'
       ctx.beginPath()
       ctx.arc(x, y, dot.size, 0, Math.PI * 2)
       ctx.fill()
