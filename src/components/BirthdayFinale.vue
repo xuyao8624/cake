@@ -169,6 +169,9 @@ function baseRing(list) {
   }
 }
 
+const CANDLE_FOOT = 134
+const CANDLE_WICK = 58
+
 function candle(list, tips, x, foot, turn, height, lean) {
   const top = foot - height
   for (let i = 0; i < 240; i += 1) {
@@ -182,11 +185,11 @@ function candle(list, tips, x, foot, turn, height, lean) {
       order: turn + (1 - along) * 0.08,
     })
   }
-  for (let i = 0; i < 42; i += 1) {
+  for (let i = 0; i < 48; i += 1) {
     const rise = Math.random()
-    add(list, x + (Math.random() - 0.5) * (18 * (1 - rise)), top - rise * 30, 2.2, {
+    add(list, x + (Math.random() - 0.5) * (16 * (1 - rise)), top - 6 - rise * 28, 2.2, {
       flame: true,
-      size: 1.15 + Math.random() * 0.75,
+      size: 1.2 + Math.random() * 0.85,
       band: 'candle',
       order: turn + 0.1,
     })
@@ -221,7 +224,7 @@ function createCake() {
     [CX + 70, 372, 14, 'bottom', 0.55],
     [CX + 46, 268, 12, 'middle', 0.5],
   ].forEach(([x, y, scale, band, order]) => rose(list, x, y, scale, band, order))
-  candle(list, tips, CX, 126, 0, 112, 0)
+  candle(list, tips, CX, CANDLE_FOOT, 0, CANDLE_FOOT - CANDLE_WICK, 0)
   list.sort((a, b) => a.z - b.z)
   return { particles: list, candleTips: tips }
 }
@@ -486,23 +489,18 @@ onMounted(() => {
       const stageBox = stageRef.value.getBoundingClientRect()
       const skyBox = sky.getBoundingClientRect()
       const hx = stageBox.left + stageBox.width / 2 - skyBox.left
-      const hy = stageBox.top - stageBox.height * 0.2 - skyBox.top
-      const wash = sctx.createRadialGradient(hx, hy, 4, hx, hy, 42)
-      wash.addColorStop(0, `rgba(255, 154, 198, ${0.32 * fade})`)
-      wash.addColorStop(1, 'rgba(255, 154, 198, 0)')
-      sctx.fillStyle = wash
-      sctx.beginPath()
-      sctx.arc(hx, hy, 42, 0, Math.PI * 2)
-      sctx.fill()
+      const flameY = stageBox.top + stageBox.height * (CANDLE_WICK / 480) - skyBox.top
+      const hy = flameY - 5 * grow
+      const heartScale = 2.8 * grow
       heart.forEach((point) => {
         const twinkle = 0.55 + Math.sin(now / 160 + point.phase) * 0.45
         sctx.fillStyle = `rgba(255, 182, 214, ${fade * twinkle})`
         sctx.beginPath()
-        sctx.arc(hx + point.x * 2 * grow, hy + point.y * 2 * grow, 1.15, 0, Math.PI * 2)
+        sctx.arc(hx + point.x * heartScale, hy + point.y * heartScale, 1.25, 0, Math.PI * 2)
         sctx.fill()
         sctx.fillStyle = `rgba(255, 244, 250, ${fade * twinkle * 0.85})`
         sctx.beginPath()
-        sctx.arc(hx + point.x * 2 * grow, hy + point.y * 2 * grow, 0.5, 0, Math.PI * 2)
+        sctx.arc(hx + point.x * heartScale, hy + point.y * heartScale, 0.5, 0, Math.PI * 2)
         sctx.fill()
       })
       satellites.forEach((item) => {
@@ -607,10 +605,22 @@ onMounted(() => {
       candleTips.forEach((tip) => {
         const age = progress - tip.order
         if (age < 0) return
-        const glow = 0.28 + Math.sin(now / 140 + tip.phase) * 0.1
-        ctx.fillStyle = `rgba(255, 186, 90, ${glow})`
+        const glow = 0.55 + Math.sin(now / 140 + tip.phase) * 0.15
+        const flame = ctx.createRadialGradient(
+          tip.x * sx,
+          (tip.y - 16) * sy,
+          2 * sy,
+          tip.x * sx,
+          (tip.y - 14) * sy,
+          38 * sy,
+        )
+        flame.addColorStop(0, `rgba(255, 252, 230, ${Math.min(1, glow + 0.25)})`)
+        flame.addColorStop(0.28, `rgba(255, 196, 80, ${glow})`)
+        flame.addColorStop(0.62, `rgba(255, 120, 30, ${glow * 0.45})`)
+        flame.addColorStop(1, 'rgba(255, 80, 10, 0)')
+        ctx.fillStyle = flame
         ctx.beginPath()
-        ctx.arc(tip.x * sx, tip.y * sy, 16, 0, Math.PI * 2)
+        ctx.ellipse(tip.x * sx, (tip.y - 16) * sy, 15 * sx, 34 * sy, 0, 0, Math.PI * 2)
         ctx.fill()
         if (age < 0.16) {
           const burst = 1 - age / 0.16
@@ -631,7 +641,7 @@ onMounted(() => {
         for (let i = 0; i < 8; i += 1) {
           const speed = 680 + (i % 4) * 160
           const life = (now / speed + tip.phase + i * 0.13) % 1
-          const rise = life * (28 + (i % 3) * 8)
+          const rise = life * (18 + (i % 3) * 6)
           const fan = Math.sin(life * Math.PI) * tip.lean * (10 + i * 2.2) * life
           const x = tip.x + fan + Math.sin(tip.phase + i) * 1.4
           const y = tip.y - rise
